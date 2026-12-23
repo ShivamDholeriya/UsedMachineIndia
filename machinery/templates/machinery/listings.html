@@ -1,0 +1,86 @@
+
+{% extends 'base.html' %}
+
+{% load static %}
+{% block title %}Browse Machinery | UsedMachineIndia{% endblock %}
+
+{% block content %}
+
+<section class="machinery-page">
+
+    <div class="page-heading">
+        <h1>Explore Used Machinery</h1>
+        <p>Find the right industrial equipment for your business.</p>
+    </div>
+
+    <form method="GET" class="search-section">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search machinery..."
+            value="{{ search_query }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+                <option
+                    value="{{ category }}"
+                    {% if selected_category == category %}selected{% endif %}
+                >
+                    {{ category }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'machinery' %}">Reset</a>
+
+    </form>
+
+    <div class="machinery-grid">
+
+        {% for item in machinery_items %}
+
+            <div class="machinery-card">
+
+                <img src="{% static item.image %}" alt="{{ item.name }}">
+
+                <div class="machinery-info">
+
+                    <span class="category">
+                        {{ item.category }}
+                    </span>
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>{{ item.description }}</p>
+
+                    <p class="location">
+                        {{ item.location }}
+                    </p>
+
+                    <h3 class="price">{{ item.price }}</h3>
+
+                    <button type="button" disabled>
+                        Details Coming Soon
+                    </button>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No machinery found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

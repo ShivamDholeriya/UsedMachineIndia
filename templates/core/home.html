@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | UsedMachineIndia{% endblock %}
+
+{% block content %}
+
+<section class="home-hero">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <span class="hero-tag">INDUSTRIAL MACHINERY MARKETPLACE</span>
+
+            <h1>Find the Right Machinery for Your Business</h1>
+
+            <p>
+                Discover quality used industrial machinery at competitive
+                prices. Connect with sellers and grow your business.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'machinery' %}" class="hero-btn primary-btn">
+                    Explore Machinery →
+                </a>
+
+                <a href="{% url 'seller_dashboard' %}" class="hero-btn secondary-btn">
+                    Become a Seller
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="home-categories">
+    <div class="home-section-heading">
+        <span>EXPLORE OUR MARKETPLACE</span>
+        <h2>Browse Machinery Categories</h2>
+        <p>Find equipment that matches your industrial needs.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <a href="{% url 'machinery' %}" class="category-card">
+            <div class="category-icon">⚙️</div>
+            <h3>CNC Machines</h3>
+            <p>Precision machinery for industrial production.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="{% url 'machinery' %}" class="category-card">
+            <div class="category-icon">🏭</div>
+            <h3>Industrial Machinery</h3>
+            <p>Equipment for different industrial applications.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="{% url 'machinery' %}" class="category-card">
+            <div class="category-icon">🔩</div>
+            <h3>Hydraulic Machines</h3>
+            <p>Explore hydraulic presses and related equipment.</p>
+            <span>Explore →</span>
+        </a>
+
+        <a href="{% url 'machinery' %}" class="category-card">
+            <div class="category-icon">🛠️</div>
+            <h3>Manufacturing Equipment</h3>
+            <p>Machinery to support your manufacturing process.</p>
+            <span>Explore →</span>
+        </a>
+
+    </div>
+</section>
+
+<section class="home-about">
+    <div class="about-image">
+        <img
+            src="https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1000&q=85"
+            alt="Industrial manufacturing machinery"
+            loading="lazy"
+        >
+    </div>
+
+    <div class="about-content">
+        <span>WHY USEDMACHINEINDIA?</span>
+        <h2>Your Trusted Industrial Machinery Marketplace</h2>
+
+        <p>
+            UsedMachineIndia helps buyers discover used industrial machinery
+            and gives sellers a platform to showcase their equipment.
+        </p>
+
+        <div class="about-feature">
+            <span>✓</span>
+            <div>
+                <h3>Wide Machinery Selection</h3>
+                <p>Explore different types of industrial equipment.</p>
+            </div>
+        </div>
+
+        <div class="about-feature">
+            <span>✓</span>
+            <div>
+                <h3>Connect with Sellers</h3>
+                <p>Find machinery and contact sellers for enquiries.</p>
+            </div>
+        </div>
+
+        <div class="about-feature">
+            <span>✓</span>
+            <div>
+                <h3>Simple Marketplace</h3>
+                <p>A convenient platform for buyers and sellers.</p>
+            </div>
+        </div>
+
+        <a href="{% url 'machinery' %}" class="about-btn">
+            Browse Machinery →
+        </a>
+    </div>
+</section>
+
+<section class="home-cta">
+    <h2>Have Machinery to Sell?</h2>
+    <p>Showcase your industrial equipment to potential buyers.</p>
+    <a href="{% url 'seller_dashboard' %}">Visit Seller Dashboard →</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Media Upload Test{% endblock %}
+
+{% block content %}
+
+<h1>Media Upload Testing</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Upload Image</button>
+</form>
+
+{% if uploaded_image %}
+    <h3>Image uploaded successfully!</h3>
+    <p>File name: {{ uploaded_image.name }}</p>
+{% endif %}
+
+{% endblock %}
